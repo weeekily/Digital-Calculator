@@ -1,0 +1,104 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Background */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0e0e0e;
+    padding: 20px;
+}
+
+/* Calculator wrapper */
+.calculator {
+    width: 320px;
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+
+/* Display */
+.display {
+    background: #333;
+    color: #0fffb7;
+    padding: 20px;
+    height: 80px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    font-size: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+    box-shadow: inset 0 0 8px #000;
+}
+
+
+.display .result {
+    font-size: 28px;
+    font-weight: bold;
+    color: #08ffe2;
+}
+
+/* Buttons grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Buttons */
+button {
+    background: #262626;
+    border: none;
+    padding: 18px;
+    font-size: 20px;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Glow on hover */
+button:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+/* Click animation */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Operator buttons */
+button[value="/"],
+button[value="*"],
+button[value="-"],
+button[value="+"] {
+    background: #2e4cff;
+}
+
+/* Equal button */
+button[value="="] {
+    background: #10d47a;
+    color: black;
+    font-weight: bold;
+}
+
+/* Clear button */
+.clear {
+    grid-column: span 4;
+    background: #ff4c4c;
+    font-weight: bold;
+}

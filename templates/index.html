@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="calculator">
+
+    <!-- Display (expression + result) -->
+    <div class="display">
+        {{ expression }}
+        {% if result %}
+            <div class="result">{{ result }}</div>
+        {% endif %}
+    </div>
+
+    <!-- BUTTONS -->
+    <form method="POST">
+
+        <input type="hidden" name="expression" id="expression-field" value="{{ expression }}">
+
+        <div class="buttons">
+
+            <!-- ROW 1 -->
+            <button type="submit" name="btn" value="7">7</button>
+            <button type="submit" name="btn" value="8">8</button>
+            <button type="submit" name="btn" value="9">9</button>
+            <button type="submit" name="btn" value="/">÷</button>
+
+            <!-- ROW 2 -->
+            <button type="submit" name="btn" value="4">4</button>
+            <button type="submit" name="btn" value="5">5</button>
+            <button type="submit" name="btn" value="6">6</button>
+            <button type="submit" name="btn" value="*">×</button>
+
+            <!-- ROW 3 -->
+            <button type="submit" name="btn" value="1">1</button>
+            <button type="submit" name="btn" value="2">2</button>
+            <button type="submit" name="btn" value="3">3</button>
+            <button type="submit" name="btn" value="-">−</button>
+
+            <!-- ROW 4 -->
+            <button type="submit" name="btn" value="0">0</button>
+            <button type="submit" name="btn" value=".">.</button>
+            <button type="submit" name="btn" value="=">=</button>
+            <button type="submit" name="btn" value="+">+</button>
+
+            <!-- ROW 5 -->
+            <button type="submit" name="btn" value="C" class="clear">C</button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
